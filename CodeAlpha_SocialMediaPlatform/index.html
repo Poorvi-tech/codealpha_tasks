@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>CodeAlpha - Premium Social Media Platform</title>
+  <meta name="description" content="Explore and share creative renders, code simulations, and beautiful digital content on the CodeAlpha social media platform frontend. Built with HTML5, CSS3, and Vanilla JavaScript.">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Style Imports -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       APP LAYOUT SHELL STAGE
+       ========================================================================== -->
+  <div id="app-shell" class="auth-layout"> <!-- Initialized in Auth mode. Router manages class swaps -->
+    
+    <!-- 1. Mobile Top Header -->
+    <header id="mobile-header" class="mobile-header">
+      <a href="#home" class="mobile-header-logo font-bold" id="mobile-logo-link">CodeAlpha</a>
+      <div class="mobile-header-actions">
+        <button class="btn-icon" id="mobile-theme-toggle" title="Toggle Theme">
+          <!-- Icon injected dynamically by App -->
+        </button>
+        <button class="btn-icon" id="mobile-notification-btn" title="Notifications">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        </button>
+        <a href="#messages" class="btn-icon" title="Direct Messages">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- 2. Desktop Left Sidebar Navigation -->
+    <aside id="sidebar-nav" class="sidebar-nav" style="display: none;">
+      <div class="sidebar-logo">
+        <div class="logo-icon">C</div>
+        <span class="logo-text font-bold">CodeAlpha</span>
+      </div>
+      
+      <nav class="nav-links-container">
+        <a href="#home" class="nav-link-item active" data-route="#home" id="nav-home">
+          <!-- SVG Icon placeholder replaced inside app.js dynamically to style color states -->
+          <span class="link-label">Home</span>
+        </a>
+        <a href="#explore" class="nav-link-item" data-route="#explore" id="nav-explore">
+          <span class="link-label">Search</span>
+        </a>
+        <a href="#messages" class="nav-link-item" data-route="#messages" id="nav-messages">
+          <span class="link-label">Messages</span>
+        </a>
+        <button class="nav-link-item" id="nav-notifications-trigger">
+          <span class="nav-icon-wrapper" style="position: relative;">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            <span class="badge-dot hidden" id="notifications-badge"></span>
+          </span>
+          <span class="link-label">Notifications</span>
+        </button>
+        <button class="nav-link-item" onclick="window.openCreatePostModal()" id="nav-create-post">
+          <span class="link-label">Create</span>
+        </button>
+        <a href="#profile" class="nav-link-item" data-route="#profile" id="nav-profile">
+          <span class="link-label">Profile</span>
+        </a>
+        <a href="#settings" class="nav-link-item" data-route="#settings" id="nav-settings">
+          <span class="link-label">Settings</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Logged User Badge Card -->
+      <a href="#profile" class="sidebar-user-card" id="sidebar-user-badge">
+        <div class="avatar-container mini">
+          <img id="sidebar-user-avatar" src="assets/images/avatar_current.png" alt="You">
+        </div>
+        <div class="user-meta-info">
+          <span class="username font-semibold" id="sidebar-username">pixel_architect</span>
+          <span class="display-name" id="sidebar-fullname">Alex Rivera</span>
+        </div>
+      </a>
+    </aside>
+
+    <!-- 3. Dynamic Router Viewport Content Frame -->
+    <main id="app-content">
+      <!-- Injected views generate inside here -->
+    </main>
+
+    <!-- 4. Mobile Bottom Navigation Bar -->
+    <nav id="mobile-bottom-nav" class="mobile-bottom-nav" style="display: none;">
+      <a href="#home" class="nav-link-item active" data-route="#home" id="m-nav-home">
+        <!-- Injected icons -->
+      </a>
+      <a href="#explore" class="nav-link-item" data-route="#explore" id="m-nav-explore">
+        <!-- Injected icons -->
+      </a>
+      <button class="nav-link-item" onclick="window.openCreatePostModal()" id="m-nav-create" title="Create Post">
+        <!-- Injected icons -->
+      </button>
+      <a href="#messages" class="nav-link-item" data-route="#messages" id="m-nav-messages">
+        <!-- Injected icons -->
+      </a>
+      <a href="#profile" class="nav-link-item" data-route="#profile" id="m-nav-profile">
+        <!-- Injected icons -->
+      </a>
+    </nav>
+
+  </div>
+
+  <!-- ==========================================================================
+       SHARED DIALOG MODALS & TOAST BANNER CONTAINERS
+       ========================================================================== -->
+  
+  <!-- A. Create Post Pop Modal -->
+  <div id="create-post-modal" class="modal-backdrop-overlay hidden">
+    <div class="modal-content-container">
+      <div class="modal-title-bar">
+        <h3 class="modal-title-txt font-semibold">Create new post</h3>
+        <button class="btn-icon" onclick="window.closeCreatePostModal()" title="Close Modal">✕</button>
+      </div>
+      <form id="create-post-form">
+        <div class="create-post-modal-body">
+          
+          <!-- Image upload drop zone -->
+          <div class="drag-upload-container" id="upload-drag-zone">
+            <div class="drag-icon-shell">
+              <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            </div>
+            <p class="drag-main-title font-semibold">Drag photos here or click to browse</p>
+            <p class="drag-subtext text-secondary">Supports JPG, PNG or WEBP up to 2MB</p>
+            <input type="file" id="post-image-file-input" accept="image/*" class="hidden">
+          </div>
+
+          <!-- Preview Frame -->
+          <div class="upload-preview-frame hidden" id="upload-preview-container">
+            <img src="" id="upload-preview-img" alt="Upload Preview">
+            <button type="button" class="btn-text-danger" id="btn-remove-preview" style="margin-top: 8px;">Change Image</button>
+          </div>
+
+          <!-- Caption Text Field -->
+          <div class="form-group">
+            <textarea id="post-caption-textarea" class="form-textarea" rows="3" placeholder="Write a caption..." maxlength="200" required></textarea>
+            <span class="char-counter"><span id="caption-char-counter">0</span>/200</span>
+          </div>
+
+        </div>
+        <div class="modal-title-bar" style="border-top: 1px solid var(--border-color); border-bottom: none; justify-content: flex-end; gap: 12px;">
+          <button type="button" class="btn-secondary" onclick="window.closeCreatePostModal()">Cancel</button>
+          <button type="submit" class="btn-primary" id="btn-submit-post" disabled>Share</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- B. Story Viewer Modal Overlay -->
+  <div id="story-viewer-modal" class="modal-backdrop-overlay hidden">
+    <div class="story-viewer-modal">
+      
+      <!-- Timing indicators progress bar -->
+      <div class="story-progress-bar-row" id="story-progress-indicators">
+        <!-- Bars injected dynamically by script -->
+      </div>
+      
+      <!-- Creator Meta Row -->
+      <div class="story-viewer-user-row">
+        <div class="avatar-container mini">
+          <img id="story-viewer-avatar" src="" alt="Creator">
+        </div>
+        <span class="font-semibold" id="story-viewer-username">alice_neon</span>
+        <span class="post-time" id="story-viewer-time" style="color: rgba(255,255,255,0.7)">5h ago</span>
+      </div>
+
+      <!-- Close Button -->
+      <button class="btn-icon" onclick="window.closeStoryViewerModal()" style="position: absolute; top: 16px; right: 16px; color: white; z-index: 100;" title="Close Story">✕</button>
+
+      <!-- Carousel Media Content -->
+      <img id="story-viewer-media" class="story-viewer-image" src="" alt="Story Media">
+
+      <!-- Navigation Arrows -->
+      <button class="btn-story-nav prev" id="btn-story-prev">‹</button>
+      <button class="btn-story-nav next" id="btn-story-next">›</button>
+
+    </div>
+  </div>
+
+  <!-- C. Interactive Notifications Slide Out Center Panel -->
+  <div id="notifications-dropdown" class="notifications-panel-overlay hidden">
+    <div class="notification-panel-header">
+      <span class="font-bold text-primary">Notifications</span>
+      <button class="btn-text" id="notifications-mark-read-btn">Mark all read</button>
+    </div>
+    <div class="notification-list-box" id="notifications-list-container">
+      <!-- Populated dynamically by views template helper -->
+    </div>
+  </div>
+
+  <!-- D. Transient Toast Alerts Container -->
+  <div id="toast-holder" class="toast-alerts-holder"></div>
+
+  <!-- ==========================================================================
+       SCRIPT RUNTIME IMPORTS
+       ========================================================================== -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/views.js"></script>
+  <script src="assets/js/router.js"></script>
+  <script src="assets/js/app.js"></script>
+
+</body>
+</html>

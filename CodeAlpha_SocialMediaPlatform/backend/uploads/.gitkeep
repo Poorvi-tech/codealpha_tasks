@@ -1,0 +1,3 @@
+# Uploads Directory
+This directory stores uploaded images (profile pictures, cover images, post images).
+Files in this directory are served statically via `/uploads/filename`.
