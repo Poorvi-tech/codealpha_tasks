@@ -19,6 +19,7 @@
   /* ─── Alias shortcuts ─── */
   const { $, $$, debounce, throttle, storage, formatCurrency,
           discountPercent, renderStars, uid, scrollTo } = window.Utils;
+  const api = window.ShopNovaAPI;
 
   /* ═══════════════════════════════════════════
      1. PAGE LOADER
@@ -307,7 +308,7 @@
     product: slug => `assets/images/products/${slug}.jpg`
   };
 
-  const DEMO_PRODUCTS = [
+  let DEMO_PRODUCTS = [
     { id: 1, name: 'Wireless Pro Headphones', category: 'Electronics', price: 249.99, originalPrice: 349.99, rating: 4.8, reviews: 1240, badge: 'Best Seller', image: IMG.product('headphones'), description: 'Premium over-ear headphones with active noise cancellation, 40-hour battery life, and studio-quality sound for music lovers and commuters.', tags: ['Wireless', 'Noise Cancelling', 'Bluetooth 5.3'] },
     { id: 2, name: 'Minimal Leather Sneakers', category: 'Fashion', price: 129.99, originalPrice: 179.99, rating: 4.6, reviews: 892, badge: 'New', image: IMG.product('sneakers'), description: 'Handcrafted leather sneakers with a clean minimalist design. Cushioned insole and durable rubber outsole for all-day comfort.', tags: ['Leather', 'Unisex', 'Casual'] },
     { id: 3, name: 'Smart Watch Series X', category: 'Electronics', price: 399.99, originalPrice: 499.99, rating: 4.9, reviews: 3421, badge: 'Hot', image: IMG.product('watch'), description: 'Advanced fitness tracking, heart-rate monitoring, GPS, and seamless smartphone notifications in a sleek aluminium case.', tags: ['Fitness', 'GPS', 'Water Resistant'] },
@@ -318,7 +319,7 @@
     { id: 8, name: 'Scented Candle Set', category: 'Home', price: 34.99, originalPrice: 44.99, rating: 4.8, reviews: 2890, badge: 'Best Seller', image: IMG.product('candle-set'), description: 'Set of three hand-poured soy candles in lavender, vanilla, and cedarwood scents. 45-hour burn time each with cotton wicks.', tags: ['Soy Wax', 'Gift Set', 'Long Lasting'] }
   ];
 
-  const DEMO_CATEGORIES = [
+  let DEMO_CATEGORIES = [
     { name: 'Electronics', count: 248, slug: 'electronics' },
     { name: 'Fashion', count: 512, slug: 'fashion' },
     { name: 'Home', count: 189, slug: 'home' },
@@ -474,6 +475,62 @@
   })();
 
   window.QuickView = QuickView;
+
+  function mapApiProduct(product) {
+    const id = product._id || product.id;
+    const categoryName = typeof product.category === 'string' ? product.category : product.category?.name || 'General';
+    const title = product.title || product.name || 'Premium Product';
+    return {
+      id,
+      name: title,
+      category: categoryName,
+      price: Number(product.price || 0),
+      originalPrice: Number(product.oldPrice || product.price || 0),
+      rating: Number(product.rating || 4.5),
+      reviews: Number(product.reviewsCount || product.reviews || 0),
+      badge: product.featured ? 'Best Seller' : product.trending ? 'Hot' : 'New',
+      image: product.thumbnail || product.image || IMG.product('headphones'),
+      description: product.shortDescription || product.description || 'Premium product from ShopNova.',
+      tags: Array.isArray(product.tags) ? product.tags : [],
+      brand: product.brand || 'ShopNova',
+      stock: Number(product.stock || 0),
+    };
+  }
+
+  async function loadHomeData() {
+    if (!api) return;
+    try {
+      const [categories, featured, trending] = await Promise.all([
+        api.getCategories(),
+        api.getFeaturedProducts(8),
+        api.getTrendingProducts(8),
+      ]);
+
+      if (Array.isArray(categories) && categories.length) {
+        DEMO_CATEGORIES = categories.map((cat, index) => ({
+          name: cat.name || 'Category',
+          count: Number(cat.productCount || cat.count || 0),
+          slug: cat.slug || (cat.name || `category-${index + 1}`).toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+          image: cat.image || '',
+        }));
+      }
+
+      const merged = [...featured, ...trending];
+      if (merged.length) {
+        const unique = new Map();
+        merged.forEach(item => {
+          const mapped = mapApiProduct(item);
+          if (mapped.id) unique.set(mapped.id, mapped);
+        });
+        DEMO_PRODUCTS = Array.from(unique.values());
+      }
+    } catch (error) {
+      // Keep existing demo data when backend is unavailable.
+      if (window.Toast && /Server is starting|timeout|network/i.test(error.message || '')) {
+        window.Toast.show({ title: 'Server is starting', message: 'Server is starting, please wait...', type: 'warning' });
+      }
+    }
+  }
   function renderProductCard(product) {
     const discount = discountPercent(product.originalPrice, product.price);
     const stars    = '★'.repeat(Math.round(product.rating)) + '☆'.repeat(5 - Math.round(product.rating));
@@ -792,7 +849,8 @@
   /* ═══════════════════════════════════════════
      BOOTSTRAP
   ═══════════════════════════════════════════ */
-  function boot() {
+  async function boot() {
+    await loadHomeData();
     initLoader();
     initNavbar();
     ModalManager.init();
