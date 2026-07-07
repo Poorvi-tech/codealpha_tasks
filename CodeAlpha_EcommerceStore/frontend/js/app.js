@@ -21,20 +21,27 @@
           discountPercent, renderStars, uid, scrollTo } = window.Utils;
   const api = window.ShopNovaAPI;
 
-  /* ═══════════════════════════════════════════
+  /* ═══════════════════════════════════════
      1. PAGE LOADER
-  ═══════════════════════════════════════════ */
+  ═══════════════════════════════════════ */
   function initLoader() {
     const loader = $('#page-loader');
     if (!loader) return;
 
-    window.addEventListener('load', () => {
+    const hideLoader = () => {
       setTimeout(() => {
         loader.classList.add('hidden');
         // Trigger hero entrance animations once loaded
         $('#hero-section')?.classList.add('hero-loaded');
       }, 400);
-    });
+    };
+
+    // Check if window is already loaded
+    if (document.readyState === 'complete') {
+      hideLoader();
+    } else {
+      window.addEventListener('load', hideLoader);
+    }
   }
 
   /* ═══════════════════════════════════════════
@@ -498,39 +505,41 @@
   }
 
   async function loadHomeData() {
-    if (!api) return;
-    try {
-      const [categories, featured, trending] = await Promise.all([
-        api.getCategories(),
-        api.getFeaturedProducts(8),
-        api.getTrendingProducts(8),
-      ]);
+  if (!api) return;
+  try {
+    const [categoriesResult, featuredResult, trendingResult] = await Promise.allSettled([
+      api.getCategories(),
+      api.getFeaturedProducts(8),
+      api.getTrendingProducts(8),
+    ]);
 
-      if (Array.isArray(categories) && categories.length) {
-        DEMO_CATEGORIES = categories.map((cat, index) => ({
-          name: cat.name || 'Category',
-          count: Number(cat.productCount || cat.count || 0),
-          slug: cat.slug || (cat.name || `category-${index + 1}`).toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-          image: cat.image || '',
-        }));
-      }
+    if (categoriesResult.status === 'fulfilled' && Array.isArray(categoriesResult.value) && categoriesResult.value.length) {
+      DEMO_CATEGORIES = categoriesResult.value.map((cat, index) => ({
+        name: cat.name || 'Category',
+        count: Number(cat.productCount || cat.count || 0),
+        slug: cat.slug || (cat.name || `category-${index + 1}`).toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+        image: cat.image || '',
+      }));
+    }
 
-      const merged = [...featured, ...trending];
-      if (merged.length) {
-        const unique = new Map();
-        merged.forEach(item => {
-          const mapped = mapApiProduct(item);
-          if (mapped.id) unique.set(mapped.id, mapped);
-        });
-        DEMO_PRODUCTS = Array.from(unique.values());
-      }
-    } catch (error) {
-      // Keep existing demo data when backend is unavailable.
-      if (window.Toast && /Server is starting|timeout|network/i.test(error.message || '')) {
-        window.Toast.show({ title: 'Server is starting', message: 'Server is starting, please wait...', type: 'warning' });
-      }
+    const featured = featuredResult.status === 'fulfilled' ? featuredResult.value : [];
+    const trending = trendingResult.status === 'fulfilled' ? trendingResult.value : [];
+    const merged = [...featured, ...trending];
+    if (merged.length) {
+      const unique = new Map();
+      merged.forEach(item => {
+        const mapped = mapApiProduct(item);
+        if (mapped.id) unique.set(mapped.id, mapped);
+      });
+      DEMO_PRODUCTS = Array.from(unique.values());
+    }
+  } catch (error) {
+    // Keep existing demo data when backend is unavailable.
+    if (window.Toast && /Server is starting|timeout|network/i.test(error.message || '')) {
+      window.Toast.show({ title: 'Server is starting', message: 'Server is starting, please wait...', type: 'warning' });
     }
   }
+}
   function renderProductCard(product) {
     const discount = discountPercent(product.originalPrice, product.price);
     const stars    = '★'.repeat(Math.round(product.rating)) + '☆'.repeat(5 - Math.round(product.rating));

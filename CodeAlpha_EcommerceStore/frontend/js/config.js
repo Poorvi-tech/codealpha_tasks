@@ -7,15 +7,15 @@
   const defaults = {
     development: {
       apiBaseUrl: 'http://localhost:5000/api/v1',
-      requestTimeoutMs: 20000,
-      requestRetryCount: 3,
-      requestRetryDelayMs: 1200,
+      requestTimeoutMs: 30000,
+      requestRetryCount: 5,
+      requestRetryDelayMs: 2000,
     },
     production: {
       apiBaseUrl: 'https://ecommerce-store-9nf7.onrender.com/api/v1',
-      requestTimeoutMs: 25000,
-      requestRetryCount: 3,
-      requestRetryDelayMs: 1500,
+      requestTimeoutMs: 35000,
+      requestRetryCount: 5,
+      requestRetryDelayMs: 2500,
     },
   };
 
