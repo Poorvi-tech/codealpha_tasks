@@ -1,0 +1,330 @@
+/* ============================================================
+   SHOPNOVA — Responsive Breakpoints
+   responsive.css
+   ============================================================ */
+
+/* ─────────────────────────────────────────────
+   BREAKPOINT REFERENCE:
+   xl   : > 1280px  (Desktop)
+   lg   : ≤ 1280px  (Laptop)
+   md   : ≤ 1024px  (Tablet Landscape)
+   sm   : ≤ 768px   (Tablet Portrait / Large Mobile)
+   xs   : ≤ 480px   (Mobile)
+───────────────────────────────────────────── */
+
+/* ─────────────────────────────────────────────
+   LAPTOP  (≤ 1280px)
+───────────────────────────────────────────── */
+@media (max-width: 1280px) {
+  :root { --max-width: 1100px; }
+
+  .hero__heading { font-size: 3.5rem; }
+  .hero__content { gap: var(--space-10); }
+
+  .footer__grid {
+    grid-template-columns: 1.5fr 1fr 1fr 1.25fr;
+    gap: var(--space-8);
+  }
+
+  .navbar__search-input { width: 180px; }
+  .navbar__search-input:focus { width: 240px; }
+}
+
+/* ─────────────────────────────────────────────
+   TABLET LANDSCAPE  (≤ 1024px)
+───────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  :root {
+    --navbar-height: 64px;
+    --max-width: 960px;
+  }
+
+  /* Navbar */
+  .navbar__links,
+  .navbar__search { display: none; }
+
+  .navbar__hamburger { display: flex; }
+
+  .navbar__actions .btn-ghost-sm { display: none; }
+
+  /* Hero */
+  .hero__content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: var(--space-12);
+  }
+
+  .hero__description { max-width: 100%; margin: 0 auto var(--space-8); }
+  .hero__heading     { font-size: clamp(2.5rem, 6vw, 3.5rem); }
+
+  .hero__cta-group   { justify-content: center; }
+  .hero__stats       { justify-content: center; }
+
+  .hero__visual-col {
+    order: -1;
+    max-width: 460px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .hero__visual-card { max-width: 100%; }
+
+  .hero__floating-tag--1 { left: 0; }
+  .hero__floating-tag--2 { right: 0; }
+
+  /* Footer */
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+  }
+
+  .footer__brand { grid-column: 1 / -1; }
+  .footer__brand-desc { max-width: 100%; }
+}
+
+/* ─────────────────────────────────────────────
+   TABLET PORTRAIT  (≤ 768px)
+───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .products-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .products-sidebar {
+    position: static;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .products-grid--list .product-card {
+    grid-template-columns: 1fr;
+  }
+
+  .products-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .products-hero__content {
+    grid-template-columns: 1fr;
+  }
+
+  :root {
+    --space-20: 3.5rem;
+    --space-16: 3rem;
+    --space-12: 2.5rem;
+  }
+
+  /* Layout */
+  .container { padding: 0 var(--space-4); }
+  .section   { padding: 60px 0; }
+
+  .section-header { margin-bottom: 1.5rem; }
+  .section-title  { font-size: 1.75rem; }
+  .section-subtitle { font-size: var(--font-size-base); }
+
+  /* Hero */
+  .hero__heading { font-size: clamp(2rem, 8vw, 2.75rem); }
+  .hero__stats   { gap: var(--space-6); }
+
+  .hero__stat-number { font-size: var(--font-size-xl); }
+
+  .hero__blob--1 { width: 250px; height: 250px; }
+  .hero__blob--2 { width: 200px; height: 200px; }
+  .hero__blob--3 { display: none; }
+
+  /* Product Card Grid */
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 24px !important;
+  }
+
+  /* Category Grid */
+  .categories-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 24px !important;
+  }
+
+  /* Footer */
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .footer__brand { grid-column: auto; }
+
+  .footer__bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer__bottom-links { justify-content: center; }
+
+  /* Modal */
+  .modal {
+    max-height: 100vh;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    align-self: flex-end;
+    max-width: 100%;
+  }
+
+  .modal-overlay { align-items: flex-end; }
+
+  /* Toast */
+  .toast-container {
+    bottom: var(--space-4);
+    right: var(--space-4);
+    left: var(--space-4);
+    max-width: 100%;
+    width: auto;
+  }
+
+  /* Buttons */
+  .btn-xl { padding: 0.875rem 1.75rem; font-size: var(--font-size-base); }
+
+  /* Hero CTA */
+  .hero__cta-group { gap: var(--space-3); }
+  .hero__cta-group .btn { flex: 1; justify-content: center; max-width: 200px; }
+
+  /* Promo banner */
+  .promo-banner__inner { gap: var(--space-2); font-size: var(--font-size-xs); }
+
+  /* Search bar */
+  .search-bar { max-width: 100%; }
+  .search-bar__category { display: none; }
+
+  /* Pagination */
+  .page-btn { width: 36px; height: 36px; font-size: var(--font-size-xs); }
+
+  /* Scroll top */
+  .scroll-top { bottom: var(--space-4); right: var(--space-4); }
+
+  /* Why shop / testimonials */
+  .why-shop-grid { grid-template-columns: 1fr 1fr !important; }
+  .brand-logo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .testimonial-shell { grid-template-columns: 1fr; }
+  .testimonial-nav { display: none; }
+}
+
+/* ─────────────────────────────────────────────
+   MOBILE  (≤ 480px)
+───────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .products-hero__search {
+    flex-direction: column;
+  }
+
+  .products-hero__search .btn {
+    width: 100%;
+  }
+
+  .products-toolbar__left,
+  .products-toolbar__right {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .quick-view__panel {
+    grid-template-columns: 1fr;
+  }
+
+  :root {
+    --space-20: 2.5rem;
+    --space-16: 2.25rem;
+    --space-12: 2rem;
+    --space-8:  1.5rem;
+  }
+
+  /* Typography */
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.25rem; }
+
+  /* Layout */
+  .container { padding: 0 var(--space-4); }
+
+  /* Hero */
+  .hero__heading { font-size: 2rem; letter-spacing: -0.01em; }
+  .hero__description { font-size: var(--font-size-base); }
+  .hero__stats { flex-wrap: wrap; gap: var(--space-4); }
+  .hero__stat-item { min-width: 45%; }
+
+  /* Hero CTA - stack */
+  .hero__cta-group { flex-direction: column; align-items: stretch; }
+  .hero__cta-group .btn { max-width: 100%; }
+
+  /* Products Grid - single column */
+  .products-grid { grid-template-columns: 1fr !important; }
+
+  /* Category grid - two columns on mobile */
+  .categories-grid { grid-template-columns: repeat(2, 1fr) !important; }
+
+  /* Navbar */
+  .navbar__actions .btn-icon:not(#cart-btn):not(#theme-toggle) { display: none; }
+
+  /* Footer */
+  .social-links { flex-wrap: wrap; }
+  .footer__bottom-links {
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* Newsletter */
+  .newsletter-form { flex-direction: column; }
+  .newsletter-form .btn { width: 100%; justify-content: center; }
+
+  /* Modal */
+  .modal-body    { padding: var(--space-6) var(--space-4); }
+  .modal-header  { padding: var(--space-4); }
+  .modal-footer  { padding: var(--space-4); }
+
+  /* Breadcrumb */
+  .breadcrumb { gap: var(--space-1); }
+  .breadcrumb-item { font-size: var(--font-size-xs); }
+
+  /* Pagination */
+  .pagination { gap: var(--space-1); }
+
+  /* Why shop / brands — single column */
+  .why-shop-grid { grid-template-columns: 1fr !important; }
+  .brand-logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .newsletter-inline-form { flex-direction: column; }
+  .newsletter-inline-form .btn { width: 100%; }
+}
+
+/* ─────────────────────────────────────────────
+   PRINT MEDIA
+───────────────────────────────────────────── */
+@media print {
+  .navbar,
+  .footer,
+  .toast-container,
+  .scroll-top,
+  .promo-banner { display: none !important; }
+
+  body { background: white; color: black; }
+
+  .hero {
+    min-height: auto;
+    padding: 2rem 0;
+    background: white !important;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   LARGE DESKTOP  (≥ 1536px)
+───────────────────────────────────────────── */
+@media (min-width: 1536px) {
+  :root { --max-width: 1440px; }
+
+  .hero__heading { font-size: 5rem; }
+  .hero__content { gap: var(--space-20); }
+}

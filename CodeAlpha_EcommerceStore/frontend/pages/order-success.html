@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order Confirmed — ShopNova</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍</text></svg>"/>
+  <script>(function(){const s=localStorage.getItem('shopnova-theme'),sys=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',s||sys);}())</script>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/animations.css"/>
+  <link rel="stylesheet" href="../css/responsive.css"/>
+</head>
+<body>
+  <main class="success-page">
+    <div class="success-card page-card page-card--glass reveal-scale">
+      <div class="success-icon">✓</div>
+      <p class="page-card__eyebrow">Order Confirmed</p>
+      <h1 class="page-hero__title">Your premium order is on its way</h1>
+      <p class="page-hero__subtitle" id="success-message">A confirmation has been sent to your inbox.</p>
+      <div class="success-meta">
+        <div><span>Order Number</span><strong id="order-number">#000000</strong></div>
+        <div><span>Estimated Delivery</span><strong id="delivery-date">—</strong></div>
+      </div>
+      <div class="success-actions">
+        <a class="btn btn-primary" href="../index.html">Continue Shopping</a>
+        <button class="btn btn-outline" id="download-invoice">Download Invoice</button>
+        <a class="btn btn-ghost" href="orders.html">Track Order</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/order-success.js"></script>
+</body>
+</html>

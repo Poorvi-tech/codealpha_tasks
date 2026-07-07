@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Shop premium products with smart filtering, quick search, and modern product exploration." />
+  <title>Products — ShopNova</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍</text></svg>" />
+  <script>(function(){const s=localStorage.getItem('shopnova-theme'),sys=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',s||sys);}())</script>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <nav id="main-navbar" class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container navbar__inner">
+      <a href="../index.html" class="navbar__logo" aria-label="ShopNova Home">
+        <div class="navbar__logo-icon" aria-hidden="true">🛍</div>
+        <span class="navbar__logo-text">Shop<span>Nova</span></span>
+      </a>
+      <ul class="navbar__links" role="list">
+        <li><a href="../index.html" class="navbar__link">Home</a></li>
+        <li><a href="products.html" class="navbar__link active">Products</a></li>
+        <li><a href="categories.html" class="navbar__link">Categories</a></li>
+        <li><a href="wishlist.html" class="navbar__link">Wishlist</a></li>
+        <li><a href="cart.html" class="navbar__link">Cart</a></li>
+      </ul>
+      <div class="navbar__actions">
+        <a href="wishlist.html" class="btn-icon" id="wishlist-btn" title="Wishlist" aria-label="Wishlist">♡</a>
+        <a href="cart.html" class="btn-icon" id="cart-btn" title="Cart" aria-label="Cart">🛒<span class="cart-badge-count" id="cart-badge">0</span></a>
+        <button class="theme-toggle" id="theme-toggle" title="Toggle theme" aria-label="Toggle dark mode">🌙</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="products-hero">
+      <div class="products-hero__shape products-hero__shape--1"></div>
+      <div class="products-hero__shape products-hero__shape--2"></div>
+      <div class="container products-hero__content">
+        <div class="products-hero__copy reveal">
+          <div class="section-tag">✨ Premium Collection</div>
+          <h1>Discover curated essentials for modern living.</h1>
+          <p>Explore 24 editor-picked products blended with smart filters, premium visuals, and world-class shopping features.</p>
+          <div class="products-hero__search">
+            <input id="live-search" type="search" placeholder="Search products, brands, tags..." aria-label="Search products" />
+            <button type="button" class="btn btn-primary" id="search-trigger">Search</button>
+          </div>
+          <div class="products-hero__meta">
+            <span id="result-count">0 products</span>
+            <span>Free shipping on orders over $50</span>
+          </div>
+        </div>
+        <div class="products-hero__panel reveal delay-200" aria-hidden="true">
+          <div class="products-hero__panel-card">
+            <div class="products-hero__panel-badge">New Drop</div>
+            <h3>Spring / Summer 2026</h3>
+            <p>Crafted essentials for every room, routine, and adventure.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container products-layout">
+        <aside class="products-sidebar reveal-left" aria-label="Product filters">
+          <div class="products-sidebar__header">
+            <h2>Filters</h2>
+            <button type="button" class="btn btn-ghost btn-sm" id="reset-filters">Reset</button>
+          </div>
+
+          <div class="filter-group">
+            <button class="filter-group__toggle" type="button" data-filter-toggle="search">
+              Search
+              <span>▾</span>
+            </button>
+            <div class="filter-group__body open">
+              <input id="sidebar-search" type="search" class="filter-input" placeholder="Search" aria-label="Filter by search" />
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <button class="filter-group__toggle" type="button" data-filter-toggle="category">
+              Category
+              <span>▾</span>
+            </button>
+            <div class="filter-group__body open" id="category-filter-list"></div>
+          </div>
+
+          <div class="filter-group">
+            <button class="filter-group__toggle" type="button" data-filter-toggle="price">
+              Price Range
+              <span>▾</span>
+            </button>
+            <div class="filter-group__body open">
+              <input type="range" id="price-range" min="0" max="400" value="400" />
+              <div class="filter-range-meta">
+                <span>Up to $<span id="price-range-value">400</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <button class="filter-group__toggle" type="button" data-filter-toggle="brand">
+              Brand
+              <span>▾</span>
+            </button>
+            <div class="filter-group__body open" id="brand-filter-list"></div>
+          </div>
+
+          <div class="filter-group">
+            <button class="filter-group__toggle" type="button" data-filter-toggle="rating">
+              Ratings
+              <span>▾</span>
+            </button>
+            <div class="filter-group__body open" id="rating-filter-list"></div>
+          </div>
+
+          <div class="filter-group">
+            <button class="filter-group__toggle" type="button" data-filter-toggle="availability">
+              Availability
+              <span>▾</span>
+            </button>
+            <div class="filter-group__body open">
+              <label class="filter-chip"><input type="checkbox" id="in-stock-only" /> In stock only</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <button class="filter-group__toggle" type="button" data-filter-toggle="discount">
+              Discount
+              <span>▾</span>
+            </button>
+            <div class="filter-group__body open">
+              <label class="filter-chip"><input type="checkbox" id="discount-only" /> On sale</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <button class="filter-group__toggle" type="button" data-filter-toggle="color">
+              Color
+              <span>▾</span>
+            </button>
+            <div class="filter-group__body open" id="color-filter-list"></div>
+          </div>
+
+          <div class="filter-group">
+            <button class="filter-group__toggle" type="button" data-filter-toggle="size">
+              Size
+              <span>▾</span>
+            </button>
+            <div class="filter-group__body open" id="size-filter-list"></div>
+          </div>
+        </aside>
+
+        <div class="products-main">
+          <div class="products-toolbar reveal">
+            <div class="products-toolbar__left">
+              <div class="toolbar-toggle" role="group" aria-label="View toggle">
+                <button class="toolbar-toggle__btn active" id="grid-view" type="button">▦ Grid</button>
+                <button class="toolbar-toggle__btn" id="list-view" type="button">☰ List</button>
+              </div>
+              <label class="toolbar-select">
+                <span>Sort</span>
+                <select id="sort-select">
+                  <option value="featured">Featured</option>
+                  <option value="newest">Newest</option>
+                  <option value="price-asc">Price Low to High</option>
+                  <option value="price-desc">Price High to Low</option>
+                  <option value="rating">Highest Rated</option>
+                  <option value="sales">Best Selling</option>
+                  <option value="discount">Discount</option>
+                </select>
+              </label>
+            </div>
+            <div class="products-toolbar__right">
+              <label class="toolbar-select">
+                <span>Items</span>
+                <select id="per-page-select">
+                  <option value="8">8</option>
+                  <option value="12" selected>12</option>
+                  <option value="16">16</option>
+                  <option value="24">24</option>
+                </select>
+              </label>
+              <div class="products-toolbar__count" id="product-counter">0 items</div>
+            </div>
+          </div>
+
+          <div id="products-grid" class="products-grid" aria-live="polite"></div>
+
+          <div id="empty-state" class="empty-state hidden">
+            <div class="empty-state__icon">🔍</div>
+            <h3>No products match your filters.</h3>
+            <p>Try broadening the search or resetting the filters to explore more.</p>
+            <button type="button" class="btn btn-primary" id="empty-reset">Reset Filters</button>
+          </div>
+
+          <div id="pagination" class="pagination" aria-label="Product pagination"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="quick-view-overlay" class="modal-overlay" aria-hidden="true">
+    <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="quick-view-title">
+      <button class="modal-close" id="quick-view-close" aria-label="Close preview">✕</button>
+      <div id="quick-view-content" class="quick-view"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" role="alert" aria-live="polite"></div>
+  <button id="scroll-top-btn" class="scroll-top" title="Back to top" aria-label="Scroll to top">↑</button>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/products.js"></script>
+</body>
+</html>

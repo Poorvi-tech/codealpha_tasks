@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <!-- ═══════════════════════════════════════════
+       META & SEO
+  ═══════════════════════════════════════════ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ShopNova — Discover thousands of premium products at unbeatable prices. Free shipping on orders over $50. Shop electronics, fashion, home goods and more." />
+  <meta name="keywords"    content="ecommerce, online shopping, electronics, fashion, home goods, deals" />
+  <meta name="author"      content="ShopNova Team" />
+  <meta name="robots"      content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:title"       content="ShopNova — Premium Online Shopping" />
+  <meta property="og:description" content="Discover thousands of premium products at unbeatable prices." />
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://shopnova.example.com" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="ShopNova — Premium Online Shopping" />
+  <meta name="twitter:description" content="Discover thousands of premium products at unbeatable prices." />
+
+  <title>ShopNova — Premium Online Shopping</title>
+
+  <!-- Favicon (emoji fallback) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍</text></svg>" />
+
+  <!-- ═══════════════════════════════════════════
+       STYLESHEETS
+  ═══════════════════════════════════════════ -->
+  <!-- Theme Script applied BEFORE render to prevent flash -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('shopnova-theme');
+      const sys   = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', saved || sys);
+    }());
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE LOADER
+  ═══════════════════════════════════════════ -->
+  <div id="page-loader" class="loader-overlay" aria-hidden="true" role="status">
+    <div class="loader-spinner"></div>
+    <p class="loader-logo">Shop<span style="color:var(--color-accent)">Nova</span></p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PROMO BANNER
+  ═══════════════════════════════════════════ -->
+  <div id="promo-banner" class="promo-banner surface-dark" role="banner">
+    <div class="container promo-banner__inner">
+      <span>🎉</span>
+      <span class="promo-banner__text">
+        Summer Sale is LIVE! Get up to 40% off sitewide. Use code
+        <strong class="promo-banner__code">SUMMER40</strong>
+        at checkout.
+      </span>
+      <a href="#products-section" class="promo-banner__link">Shop Now →</a>
+      <button id="promo-dismiss" class="btn-icon promo-dismiss" aria-label="Dismiss banner">✕</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════════ -->
+  <nav id="main-navbar" class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container navbar__inner">
+
+      <!-- Logo -->
+      <a href="index.html" class="navbar__logo" id="site-logo" aria-label="ShopNova Home">
+        <div class="navbar__logo-icon" aria-hidden="true">🛍</div>
+        <span class="navbar__logo-text">Shop<span>Nova</span></span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="navbar__links" role="list">
+        <li><a href="index.html"             class="navbar__link active"  id="nav-home">Home</a></li>
+        <li><a href="pages/products.html"    class="navbar__link"         id="nav-products">Products</a></li>
+        <li><a href="pages/categories.html"  class="navbar__link"         id="nav-categories">Categories</a></li>
+        <li><a href="pages/wishlist.html"    class="navbar__link"         id="nav-wishlist">Wishlist</a></li>
+        <li><a href="pages/cart.html"        class="navbar__link"         id="nav-cart">Cart</a></li>
+      </ul>
+
+      <!-- Desktop Search -->
+      <div class="navbar__search" role="search">
+        <span class="navbar__search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          class="navbar__search-input"
+          id="navbar-search-input"
+          placeholder="Search products…"
+          aria-label="Search products"
+          autocomplete="off"
+        />
+      </div>
+
+      <!-- Nav Actions -->
+      <div class="navbar__actions">
+
+        <!-- Wishlist -->
+        <a href="pages/wishlist.html" class="btn-icon" id="wishlist-btn" title="Wishlist" aria-label="Wishlist">
+          ♡
+        </a>
+
+        <!-- Cart -->
+        <a href="pages/cart.html" class="btn-icon" id="cart-btn" title="Cart" aria-label="Cart">
+          🛒
+          <span class="cart-badge-count" id="cart-badge" aria-live="polite">0</span>
+        </a>
+
+        <!-- Profile Dropdown -->
+        <div class="dropdown" id="profile-dropdown">
+          <button class="btn-icon" data-dropdown-toggle id="profile-btn" title="Account" aria-label="Account" aria-haspopup="true">
+            👤
+          </button>
+          <div class="dropdown__menu align-right" id="profile-menu" role="menu">
+            <a href="pages/profile.html"  class="dropdown__item" id="menu-profile"  role="menuitem">👤 My Profile</a>
+            <a href="pages/orders.html"   class="dropdown__item" id="menu-orders"   role="menuitem">📦 My Orders</a>
+            <a href="pages/wishlist.html" class="dropdown__item" id="menu-wishlist" role="menuitem">♡ Wishlist</a>
+            <div class="dropdown__divider"></div>
+            <a href="pages/login.html"    class="dropdown__item" id="menu-login"    role="menuitem">🔑 Login</a>
+            <a href="pages/register.html" class="dropdown__item" id="menu-register" role="menuitem">📝 Register</a>
+          </div>
+        </div>
+
+        <!-- Dark / Light Toggle -->
+        <button class="theme-toggle" id="theme-toggle" title="Toggle theme" aria-label="Toggle dark mode">
+          🌙
+        </button>
+
+        <!-- Mobile Hamburger -->
+        <button
+          id="hamburger-btn"
+          class="navbar__hamburger"
+          aria-label="Toggle mobile menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       MOBILE MENU
+  ═══════════════════════════════════════════ -->
+  <div id="mobile-menu" class="navbar__mobile-menu" role="dialog" aria-label="Mobile menu">
+    <a href="index.html"             class="navbar__mobile-link active" id="m-nav-home">🏠 Home</a>
+    <a href="pages/products.html"    class="navbar__mobile-link"        id="m-nav-products">🛍 Products</a>
+    <a href="pages/categories.html"  class="navbar__mobile-link"        id="m-nav-categories">📂 Categories</a>
+    <a href="pages/wishlist.html"    class="navbar__mobile-link"        id="m-nav-wishlist">♡ Wishlist</a>
+    <a href="pages/cart.html"        class="navbar__mobile-link"        id="m-nav-cart">🛒 Cart</a>
+    <a href="pages/login.html"       class="navbar__mobile-link"        id="m-nav-login">🔑 Login</a>
+    <a href="pages/register.html"    class="navbar__mobile-link"        id="m-nav-register">📝 Register</a>
+    <a href="pages/profile.html"     class="navbar__mobile-link"        id="m-nav-profile">👤 Profile</a>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN CONTENT
+  ═══════════════════════════════════════════ -->
+  <main id="main-content" role="main">
+
+    <!-- ───────────────────────────────────────
+         HERO SECTION
+    ─────────────────────────────────────────── -->
+    <section id="hero-section" class="hero surface-dark" aria-labelledby="hero-heading">
+
+      <!-- Animated Background -->
+      <div class="hero__bg" data-image-key="hero-bg"></div>
+      <div class="hero__pattern"></div>
+      <div class="hero__blobs" aria-hidden="true">
+        <div class="hero__blob hero__blob--1"></div>
+        <div class="hero__blob hero__blob--2"></div>
+        <div class="hero__blob hero__blob--3"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero__content">
+
+          <!-- Text Column -->
+          <div class="hero__text-col">
+
+            <!-- Promo Pill -->
+            <div class="hero__promo-badge" aria-label="Limited offer">
+              <span class="hero__promo-dot" aria-hidden="true"></span>
+              🎉 Limited Summer Sale — Up to 40% off
+            </div>
+
+            <!-- Heading -->
+            <h1 id="hero-heading" class="hero__heading">
+              Discover
+              <span>Premium</span>
+              Products for Less
+            </h1>
+
+            <!-- Description -->
+            <p class="hero__description">
+              Shop thousands of hand-picked products across every category.
+              Free shipping, easy returns, and the best prices — guaranteed.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="hero__cta-group">
+              <a href="#products-section" class="btn btn-white btn-lg" id="hero-shop-now">
+                🛍 Shop Now
+              </a>
+              <a href="#categories-section" class="btn btn-lg btn-hero-ghost" id="hero-explore">
+                Explore Categories →
+              </a>
+            </div>
+
+            <!-- Hero Stats -->
+            <div class="hero__stats" role="list" aria-label="Key statistics">
+              <div class="hero__stat-item" role="listitem">
+                <div class="hero__stat-number">50K+</div>
+                <div class="hero__stat-label">Customers</div>
+              </div>
+              <div class="hero__stat-item" role="listitem">
+                <div class="hero__stat-number">5K+</div>
+                <div class="hero__stat-label">Products</div>
+              </div>
+              <div class="hero__stat-item" role="listitem">
+                <div class="hero__stat-number">99%</div>
+                <div class="hero__stat-label">Happy Buyers</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Column -->
+          <div class="hero__visual-col" aria-hidden="true">
+
+            <!-- Floating Tag 1 -->
+            <div class="hero__floating-tag hero__floating-tag--1">
+              <div class="hero__floating-icon" style="background:rgba(16,185,129,0.1)">✅</div>
+              <div>
+                <div style="font-size:0.7rem;color:var(--text-muted);font-weight:500">Just Ordered</div>
+                <div style="font-size:0.8rem;color:var(--text-primary)">Wireless Headphones</div>
+              </div>
+            </div>
+
+            <!-- Product Card -->
+            <div class="hero__visual-card">
+              <div class="hero__product-main">
+                <!-- Product Image Placeholder (now uses data-image-key for runtime URL) -->
+                <img data-image-key="hero-product" class="hero__product-image" alt="Featured product" loading="lazy" />
+                <div class="hero__product-info">
+                  <span class="hero__product-badge">⭐ Top Pick</span>
+                  <h2 class="hero__product-name">Wireless Pro Headphones X</h2>
+                  <div class="hero__product-price-row">
+                    <span class="hero__product-price">$249.99</span>
+                    <button class="btn btn-sm btn-hero-ghost btn-hero-ghost--solid" id="hero-add-to-cart">
+                      + Add to Cart
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Rating row -->
+              <div class="hero__rating-row">
+                <span style="color:#FBBF24;font-size:0.85rem">★★★★★</span>
+                <span class="hero__rating-text">4.9 · 1,240 reviews</span>
+                <span class="badge" style="background:rgba(16,185,129,0.25);color:#6EE7B7;margin-left:auto;font-size:0.65rem;">Free Ship</span>
+              </div>
+            </div>
+
+            <!-- Floating Tag 2 -->
+            <div class="hero__floating-tag hero__floating-tag--2">
+              <div class="hero__floating-icon" style="background:rgba(79,70,229,0.1)">📦</div>
+              <div>
+                <div style="font-size:0.7rem;color:var(--text-muted);font-weight:500">Free Delivery</div>
+                <div style="font-size:0.8rem;color:var(--text-primary)">Orders over $50</div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /.hero__content -->
+      </div><!-- /.container -->
+
+      <!-- Hero Search Bar (below content) -->
+      <div class="container" style="position:relative;z-index:2;margin-top:2rem;padding-bottom:2rem;">
+        <form id="hero-search-form" class="search-bar" style="margin:0 auto" role="search" aria-label="Product search">
+          <div class="search-bar__category" id="search-cat-toggle" aria-label="Select category">
+            All Categories ▾
+          </div>
+          <input
+            type="search"
+            id="hero-search-input"
+            class="search-bar__input"
+            placeholder='Search for products… (Ctrl+K)'
+            aria-label="Search products"
+            autocomplete="off"
+          />
+          <button type="submit" class="search-bar__btn" id="search-submit-btn">
+            🔍 Search
+          </button>
+        </form>
+      </div>
+
+    </section><!-- /#hero-section -->
+
+    <!-- ───────────────────────────────────────
+         FEATURES MARQUEE STRIP
+    ─────────────────────────────────────────── -->
+    <section class="section-sm" aria-label="Feature highlights" style="overflow:hidden;border-bottom:1px solid var(--border-color);">
+      <div class="marquee-wrapper">
+        <div class="marquee-track" id="marquee-track">
+          <span class="marquee-item">🚚 <span>Free Shipping</span> on orders over $50</span>
+          <span class="marquee-item">🔄 <span>Easy Returns</span> within 30 days</span>
+          <span class="marquee-item">🔒 <span>Secure Payment</span> 256-bit encryption</span>
+          <span class="marquee-item">⭐ <span>4.9/5 Rating</span> from 2M+ customers</span>
+          <span class="marquee-item">🎁 <span>Gift Wrapping</span> available at checkout</span>
+          <span class="marquee-item">📞 <span>24/7 Support</span> always here to help</span>
+          <span class="marquee-item">💳 <span>Buy Now Pay Later</span> with 0% interest</span>
+          <span class="marquee-item">🌍 <span>Global Delivery</span> to 120+ countries</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────
+         WHY SHOP WITH US
+    ─────────────────────────────────────────── -->
+    <section class="section section-soft" aria-labelledby="trust-heading">
+      <div class="container">
+        <header class="section-header">
+          <div class="section-tag reveal">🛡 Why Shop With Us</div>
+          <h2 id="trust-heading" class="section-title reveal delay-100">
+            Premium support from <span class="text-gradient">checkout to delivery</span>
+          </h2>
+          <p class="section-subtitle reveal delay-200">
+            Every order is backed by lightning-fast logistics, trusted payments, and real people who care.
+          </p>
+        </header>
+
+        <div class="why-shop-grid" id="trust-badges">
+          <article class="feature-card reveal">
+            <div class="feature-card__icon">⚡</div>
+            <h3>Fast Delivery</h3>
+            <p>Express shipping, live tracking, and arrival in as little as 24 hours.</p>
+          </article>
+          <article class="feature-card reveal delay-100">
+            <div class="feature-card__icon">🔒</div>
+            <h3>Secure Payment</h3>
+            <p>Encrypted checkout with trusted gateways and instant confirmation.</p>
+          </article>
+          <article class="feature-card reveal delay-200">
+            <div class="feature-card__icon">↺</div>
+            <h3>Easy Returns</h3>
+            <p>Hassle-free returns within 30 days with prepaid labels and support.</p>
+          </article>
+          <article class="feature-card reveal delay-300">
+            <div class="feature-card__icon">💬</div>
+            <h3>24/7 Support</h3>
+            <p>Friendly specialists available at any hour for every concern.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────
+         CATEGORIES SECTION
+    ─────────────────────────────────────────── -->
+    <section id="categories-section" class="section" aria-labelledby="categories-heading">
+      <div class="container">
+
+        <!-- Section Header -->
+        <header class="section-header">
+          <div class="section-tag reveal">📂 Shop by Category</div>
+          <h2 id="categories-heading" class="section-title reveal delay-100">
+            Find What You <span class="text-gradient">Love</span>
+          </h2>
+          <p class="section-subtitle reveal delay-200">
+            Browse our curated collections across every category — from cutting-edge electronics to timeless fashion.
+          </p>
+        </header>
+
+        <!-- Categories Grid -->
+        <div class="categories-grid" id="categories-grid">
+          <!-- Injected by app.js -->
+        </div>
+
+        <!-- View All -->
+        <div class="text-center" style="margin-top:1.25rem">
+          <a href="pages/categories.html" class="btn btn-outline btn-lg reveal" id="view-all-categories">
+            View All Categories →
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────
+         FEATURED PRODUCTS SECTION
+    ─────────────────────────────────────────── -->
+    <section id="products-section" class="section" style="background:var(--bg-subtle);" aria-labelledby="products-heading">
+      <div class="container">
+
+        <!-- Section Header -->
+        <header style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:1.75rem;flex-wrap:wrap;gap:1rem;">
+          <div>
+            <div class="section-tag reveal" style="margin-bottom:0.75rem">🔥 Featured Products</div>
+            <h2 id="products-heading" class="section-title reveal delay-100" style="text-align:left;margin-bottom:0">
+              Trending Right <span class="text-gradient">Now</span>
+            </h2>
+          </div>
+          <div class="reveal" style="display:flex;gap:0.75rem;align-items:center;">
+            <button class="btn btn-ghost btn-sm active" id="filter-all">All</button>
+            <button class="btn btn-ghost btn-sm" id="filter-electronics">Electronics</button>
+            <button class="btn btn-ghost btn-sm" id="filter-fashion">Fashion</button>
+            <button class="btn btn-ghost btn-sm" id="filter-home">Home</button>
+          </div>
+        </header>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="products-grid" aria-live="polite" aria-label="Product listings">
+          <!-- Injected by app.js -->
+        </div>
+
+        <!-- View All Products -->
+        <div class="text-center" style="margin-top:1.25rem;">
+          <a href="pages/products.html" class="btn btn-primary btn-lg reveal" id="view-all-products">
+            🛍 Browse All Products
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────
+         DEALS / PROMO STRIP
+    ─────────────────────────────────────────── -->
+    <section class="section deals-strip surface-dark" aria-labelledby="deals-heading">
+
+      <!-- BG decoration -->
+      <div aria-hidden="true" style="position:absolute;top:-120px;right:-120px;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,0.06);pointer-events:none;"></div>
+      <div aria-hidden="true" style="position:absolute;bottom:-80px;left:-80px;width:300px;height:300px;border-radius:50%;background:rgba(6,182,212,0.15);pointer-events:none;"></div>
+
+      <div class="container" style="position:relative;z-index:1;">
+        <div style="display:grid;grid-template-columns:1fr auto;align-items:center;gap:2rem">
+          <div class="reveal-left">
+            <div class="section-tag section-tag--on-dark" style="margin-bottom:1rem">⚡ Flash Deal</div>
+            <h2 id="deals-heading" class="deals-strip__title">
+              Get 40% Off Your<br/>First Purchase
+            </h2>
+            <p class="deals-strip__text">
+              Sign up now and unlock exclusive member-only deals, early access to sales, and free priority shipping.
+            </p>
+            <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+              <a href="pages/register.html" class="btn btn-white btn-lg" id="deals-signup">
+                🎉 Claim Your Discount
+              </a>
+              <a href="#" class="btn btn-lg btn-hero-ghost" id="deals-learn">
+                Learn More
+              </a>
+            </div>
+          </div>
+
+          <!-- Countdown (static for Phase 1) -->
+          <div class="reveal-right" style="text-align:center;">
+            <div class="deals-strip__countdown-label">Offer Ends In</div>
+            <div style="display:flex;gap:1rem;" id="countdown-display" aria-label="Countdown timer">
+              <div class="deals-countdown">
+                <div id="cd-hours" class="deals-countdown__value">08</div>
+                <div class="deals-countdown__unit">Hours</div>
+              </div>
+              <div class="deals-countdown__sep">:</div>
+              <div class="deals-countdown">
+                <div id="cd-minutes" class="deals-countdown__value">24</div>
+                <div class="deals-countdown__unit">Minutes</div>
+              </div>
+              <div class="deals-countdown__sep">:</div>
+              <div class="deals-countdown">
+                <div id="cd-seconds" class="deals-countdown__value">59</div>
+                <div class="deals-countdown__unit">Seconds</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────
+         TESTIMONIALS
+    ─────────────────────────────────────────── -->
+    <section class="section" aria-labelledby="testimonials-heading">
+      <div class="container">
+
+        <header class="section-header">
+          <div class="section-tag reveal">💬 Customer Reviews</div>
+          <h2 id="testimonials-heading" class="section-title reveal delay-100">
+            Loved by <span class="text-gradient">millions</span>
+          </h2>
+          <p class="section-subtitle reveal delay-200">
+            Our community keeps coming back for the quality, service, and experience.
+          </p>
+        </header>
+
+        <div class="testimonial-shell reveal">
+          <button class="testimonial-nav" id="testimonial-prev" type="button" aria-label="Previous testimonial">‹</button>
+          <div class="testimonial-slider" aria-label="Customer testimonials">
+            <div class="testimonial-track" id="testimonial-track">
+              <article class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p>“The experience felt premium from start to finish. Shipping was faster than expected and the packaging was beautiful.”</p>
+                <div class="testimonial-author">
+                  <div class="testimonial-avatar">S</div>
+                  <div><strong>Sarah Johnson</strong><span>Verified Buyer · New York</span></div>
+                </div>
+              </article>
+              <article class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p>“The range is fantastic, and every product page felt detailed and trustworthy. I found everything I needed in one place.”</p>
+                <div class="testimonial-author">
+                  <div class="testimonial-avatar">M</div>
+                  <div><strong>Mohammed Al-Rashid</strong><span>Verified Buyer · Dubai</span></div>
+                </div>
+              </article>
+              <article class="testimonial-card">
+                <div class="testimonial-stars">★★★★☆</div>
+                <p>“Returns were easier than I expected and the support team answered my questions in minutes. Truly a smooth experience.”</p>
+                <div class="testimonial-author">
+                  <div class="testimonial-avatar">P</div>
+                  <div><strong>Priya Kapoor</strong><span>Verified Buyer · Mumbai</span></div>
+                </div>
+              </article>
+              <article class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p>“I love how polished the store feels. The deals are real, the quality is consistent, and the checkout was effortless.”</p>
+                <div class="testimonial-author">
+                  <div class="testimonial-avatar">A</div>
+                  <div><strong>Ava Chen</strong><span>Verified Buyer · Toronto</span></div>
+                </div>
+              </article>
+              <article class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p>“Every order has been a delight. The products look even better in person and the customer care team is outstanding.”</p>
+                <div class="testimonial-author">
+                  <div class="testimonial-avatar">R</div>
+                  <div><strong>Ryan Brooks</strong><span>Verified Buyer · London</span></div>
+                </div>
+              </article>
+            </div>
+          </div>
+          <button class="testimonial-nav" id="testimonial-next" type="button" aria-label="Next testimonial">›</button>
+        </div>
+        <div class="testimonial-dots" id="testimonial-dots" aria-label="Testimonial pagination"></div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────
+         BRAND LOGOS
+    ─────────────────────────────────────────── -->
+    <section class="section section-soft" aria-labelledby="brands-heading">
+      <div class="container">
+        <header class="section-header">
+          <div class="section-tag reveal">🏷️ Trusted by Top Brands</div>
+          <h2 id="brands-heading" class="section-title reveal delay-100">
+            Curated partnerships with <span class="text-gradient">leading names</span>
+          </h2>
+        </header>
+        <div class="brand-logo-grid">
+          <div class="brand-logo-card reveal">Apple</div>
+          <div class="brand-logo-card reveal delay-100">Nike</div>
+          <div class="brand-logo-card reveal delay-200">Samsung</div>
+          <div class="brand-logo-card reveal delay-300">Sony</div>
+          <div class="brand-logo-card reveal delay-400">Adidas</div>
+          <div class="brand-logo-card reveal delay-500">HP</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────
+         NEWSLETTER CTA
+    ─────────────────────────────────────────── -->
+    <section class="section" aria-labelledby="newsletter-heading">
+      <div class="container">
+        <div class="newsletter-shell reveal">
+          <div>
+            <div class="section-tag">📬 Newsletter</div>
+            <h2 id="newsletter-heading" class="section-title" style="margin-bottom:0.75rem;">First access to fresh drops and exclusive offers</h2>
+            <p class="section-subtitle" style="margin:0;max-width:700px;text-align:left;">Join 150k+ subscribers for curated launches, member-only deals, and seasonal surprises.</p>
+          </div>
+          <form id="home-newsletter-form" class="newsletter-inline-form" novalidate>
+            <input type="email" class="newsletter-inline-input" placeholder="Enter your email" aria-label="Email address" autocomplete="email" required />
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+          <p class="newsletter-feedback" id="home-newsletter-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+  </main><!-- /#main-content -->
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="footer surface-dark" role="contentinfo" id="site-footer">
+    <div class="footer__main">
+      <div class="container">
+        <div class="footer__grid">
+
+          <!-- Brand Column -->
+          <div class="footer__brand">
+            <a href="index.html" class="navbar__logo" style="margin-bottom:1rem;display:inline-flex;" aria-label="ShopNova">
+              <div class="navbar__logo-icon" style="background:var(--gradient-primary);">🛍</div>
+              <span class="navbar__logo-text">Shop<span>Nova</span></span>
+            </a>
+            <p class="footer__brand-desc">
+              Your premium destination for everything. Discover thousands of curated products with free shipping, easy returns, and unbeatable prices — all in one place.
+            </p>
+
+            <!-- Social Links -->
+            <div class="social-links" aria-label="Social media links">
+              <a href="#" class="social-link" id="social-twitter"   title="Twitter"   aria-label="Twitter">𝕏</a>
+              <a href="#" class="social-link" id="social-instagram" title="Instagram" aria-label="Instagram">📸</a>
+              <a href="#" class="social-link" id="social-facebook"  title="Facebook"  aria-label="Facebook">📘</a>
+              <a href="#" class="social-link" id="social-youtube"   title="YouTube"   aria-label="YouTube">▶</a>
+              <a href="#" class="social-link" id="social-tiktok"    title="TikTok"    aria-label="TikTok">♪</a>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="payment-methods" aria-label="Accepted payment methods">
+              <span class="payment-icon">VISA</span>
+              <span class="payment-icon">MC</span>
+              <span class="payment-icon">AMEX</span>
+              <span class="payment-icon">PayPal</span>
+              <span class="payment-icon">Apple Pay</span>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h3 class="footer__heading">Quick Links</h3>
+            <ul class="footer__links" role="list">
+              <li><a href="index.html"            class="footer__link" id="f-link-home">Home</a></li>
+              <li><a href="pages/products.html"   class="footer__link" id="f-link-products">Products</a></li>
+              <li><a href="pages/categories.html" class="footer__link" id="f-link-categories">Categories</a></li>
+              <li><a href="pages/wishlist.html"   class="footer__link" id="f-link-wishlist">Wishlist</a></li>
+              <li><a href="pages/cart.html"       class="footer__link" id="f-link-cart">Cart</a></li>
+              <li><a href="pages/deals.html"      class="footer__link" id="f-link-deals">Today's Deals</a></li>
+            </ul>
+          </div>
+
+          <!-- Account -->
+          <div>
+            <h3 class="footer__heading">Account</h3>
+            <ul class="footer__links" role="list">
+              <li><a href="pages/login.html"    class="footer__link" id="f-link-login">Login</a></li>
+              <li><a href="pages/register.html" class="footer__link" id="f-link-register">Register</a></li>
+              <li><a href="pages/profile.html"  class="footer__link" id="f-link-profile">My Profile</a></li>
+              <li><a href="pages/orders.html"   class="footer__link" id="f-link-orders">My Orders</a></li>
+              <li><a href="pages/returns.html"  class="footer__link" id="f-link-returns">Returns</a></li>
+              <li><a href="pages/support.html"  class="footer__link" id="f-link-support">Support</a></li>
+            </ul>
+          </div>
+
+          <!-- Newsletter + Contact -->
+          <div>
+            <h3 class="footer__heading">Stay in the Loop</h3>
+            <p class="footer__brand-desc" style="margin-bottom:0.25rem;">
+              Subscribe for exclusive deals, new arrivals and member-only offers.
+            </p>
+
+            <form id="newsletter-form" class="newsletter-form" aria-label="Newsletter subscription">
+              <input
+                type="email"
+                class="newsletter-input"
+                id="newsletter-email"
+                placeholder="your@email.com"
+                required
+                aria-label="Email address for newsletter"
+                autocomplete="email"
+              />
+              <button type="submit" class="btn btn-primary btn-sm" id="newsletter-submit">Subscribe</button>
+            </form>
+
+            <!-- Contact Info -->
+            <div style="margin-top:1.5rem;">
+              <div class="footer__contact-item">
+                <div class="footer__contact-icon">📧</div>
+                <span>support@shopnova.com</span>
+              </div>
+              <div class="footer__contact-item">
+                <div class="footer__contact-icon">📞</div>
+                <span>+1 (800) 123-4567</span>
+              </div>
+              <div class="footer__contact-item">
+                <div class="footer__contact-icon">🕐</div>
+                <span>Mon–Sat, 9am – 6pm EST</span>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /.footer__grid -->
+      </div><!-- /.container -->
+    </div><!-- /.footer__main -->
+
+    <!-- Footer Bottom Bar -->
+    <div class="container">
+      <div class="footer__bottom">
+        <p class="footer__copyright">
+          © 2026 ShopNova. All rights reserved. Built with ❤️ for CodeAlpha.
+        </p>
+        <nav class="footer__bottom-links" aria-label="Legal links">
+          <a href="pages/privacy.html"  class="footer__bottom-link" id="f-privacy">Privacy Policy</a>
+          <a href="pages/terms.html"    class="footer__bottom-link" id="f-terms">Terms of Service</a>
+          <a href="pages/cookies.html"  class="footer__bottom-link" id="f-cookies">Cookie Policy</a>
+          <a href="pages/sitemap.html"  class="footer__bottom-link" id="f-sitemap">Sitemap</a>
+        </nav>
+      </div>
+    </div>
+
+  </footer><!-- /#site-footer -->
+
+  <!-- ═══════════════════════════════════════════
+       TOAST CONTAINER
+  ═══════════════════════════════════════════ -->
+  <div id="toast-container" class="toast-container" role="alert" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- ═══════════════════════════════════════════
+       QUICK VIEW MODAL
+  ═══════════════════════════════════════════ -->
+  <div id="quick-view-overlay" class="modal-overlay" aria-hidden="true">
+    <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="quick-view-title">
+      <button class="modal-close" id="quick-view-close" type="button" aria-label="Close preview">✕</button>
+      <div id="quick-view-content" class="quick-view"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SCROLL TO TOP BUTTON
+  ═══════════════════════════════════════════ -->
+  <button id="scroll-top-btn" class="scroll-top" title="Back to top" aria-label="Scroll to top">↑</button>
+
+  <!-- ═══════════════════════════════════════════
+       SCRIPTS  (load order matters)
+  ═══════════════════════════════════════════ -->
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/homeImages.js"></script>
+  <script src="js/app.js"></script>
+
+
+</body>
+</html>

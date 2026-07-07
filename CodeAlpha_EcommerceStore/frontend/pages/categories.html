@@ -1,0 +1,240 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore ShopNova categories with a premium local browsing experience." />
+  <title>Categories — ShopNova</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍</text></svg>" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('shopnova-theme');
+      const sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', saved || sys);
+    }());
+  </script>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div id="page-loader" class="loader-overlay" aria-hidden="true" role="status">
+    <div class="loader-spinner"></div>
+    <p class="loader-logo">Shop<span style="color:var(--color-accent)">Nova</span></p>
+  </div>
+
+  <nav id="main-navbar" class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container navbar__inner">
+      <a href="../index.html" class="navbar__logo" aria-label="ShopNova Home">
+        <div class="navbar__logo-icon" aria-hidden="true">🛍</div>
+        <span class="navbar__logo-text">Shop<span>Nova</span></span>
+      </a>
+
+      <ul class="navbar__links" role="list">
+        <li><a href="../index.html" class="navbar__link">Home</a></li>
+        <li><a href="products.html" class="navbar__link">Products</a></li>
+        <li><a href="categories.html" class="navbar__link active">Categories</a></li>
+        <li><a href="wishlist.html" class="navbar__link">Wishlist</a></li>
+        <li><a href="cart.html" class="navbar__link">Cart</a></li>
+      </ul>
+
+      <div class="navbar__actions">
+        <a href="wishlist.html" class="btn-icon" title="Wishlist" aria-label="Wishlist">♡</a>
+        <a href="cart.html" class="btn-icon" title="Cart" aria-label="Cart">
+          🛒
+          <span class="cart-badge-count" id="cart-badge" aria-live="polite">0</span>
+        </a>
+        <button class="theme-toggle" id="theme-toggle" title="Toggle theme" aria-label="Toggle dark mode">🌙</button>
+        <button id="hamburger-btn" class="navbar__hamburger" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" class="navbar__mobile-menu" role="dialog" aria-label="Mobile menu">
+    <a href="../index.html" class="navbar__mobile-link">🏠 Home</a>
+    <a href="products.html" class="navbar__mobile-link">🛍 Products</a>
+    <a href="categories.html" class="navbar__mobile-link active">📂 Categories</a>
+    <a href="wishlist.html" class="navbar__mobile-link">♡ Wishlist</a>
+    <a href="cart.html" class="navbar__mobile-link">🛒 Cart</a>
+  </div>
+
+  <main id="main-content" role="main">
+    <section class="categories-hero">
+      <div class="container categories-hero__inner">
+        <div class="categories-hero__content reveal">
+          <div class="section-tag">✨ Explore by category</div>
+          <h1>Browse premium collections curated for every mood, room, and routine.</h1>
+          <p>From daily essentials to standout gifts, discover a refined browsing experience shaped for effortless shopping.</p>
+          <div class="categories-hero__actions">
+            <a href="#featured-products" class="btn btn-primary btn-lg">Explore Featured</a>
+            <button class="btn btn-outline btn-lg" id="scroll-to-featured" type="button">Browse Collections</button>
+          </div>
+          <div class="categories-hero__stats">
+            <div class="categories-hero__stat">
+              <strong class="counter-value" data-count="12" data-suffix="+">0</strong>
+              <span>Curated categories</span>
+            </div>
+            <div class="categories-hero__stat">
+              <strong class="counter-value" data-count="4" data-suffix=".9/5">0</strong>
+              <span>Avg. customer rating</span>
+            </div>
+            <div class="categories-hero__stat">
+              <strong class="counter-value" data-count="24" data-suffix="/7">0</strong>
+              <span>Smart shopping support</span>
+            </div>
+          </div>
+        </div>
+        <div class="categories-hero__visual reveal">
+          <div class="categories-hero__panel">
+            <div class="section-tag">🔥 Hot picks</div>
+            <ul class="categories-hero__panel-list">
+              <li>Smart tech for modern work</li>
+              <li>Elevated fashion and accessories</li>
+              <li>Calm, cozy home upgrades</li>
+              <li>Performance gear for every training session</li>
+            </ul>
+            <a href="products.html" class="btn btn-white btn-sm">Start shopping</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">Browse categories</div>
+          <h2>Find the perfect collection in seconds</h2>
+          <p>Search by vibe, sort by popularity, and jump into an elevated category experience made for local browsing.</p>
+        </div>
+
+        <div class="categories-controls reveal">
+          <label class="categories-search" for="category-search">
+            <span>🔍</span>
+            <input id="category-search" type="search" placeholder="Search categories or themes" />
+          </label>
+
+          <div class="categories-controls__group">
+            <label for="sort-categories">Sort</label>
+            <select id="sort-categories">
+              <option value="alpha">Alphabetical</option>
+              <option value="count">Most products</option>
+            </select>
+          </div>
+
+          <div class="categories-view-toggle" role="group" aria-label="View mode">
+            <button id="product-view-grid" class="view-toggle__btn active" type="button">Grid</button>
+            <button id="product-view-list" class="view-toggle__btn" type="button">List</button>
+          </div>
+        </div>
+
+        <div class="categories-summary reveal">
+          <span id="category-count">0 categories</span>
+          <span class="pill">Local, instant browsing</span>
+        </div>
+
+        <div id="category-grid" class="category-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">Featured collections</div>
+          <h2>Curated picks that turn everyday shopping into discovery</h2>
+        </div>
+        <div id="collection-list" class="collection-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">Trusted brands</div>
+          <h2>Shop the names you already love</h2>
+        </div>
+        <div id="brand-list" class="brand-grid"></div>
+      </div>
+    </section>
+
+    <section id="featured-products" class="section section-soft">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">Featured products</div>
+          <h2>Popular picks from the most-loved categories</h2>
+          <p>Each collection highlights products that are fresh, trending, and ready to ship.</p>
+        </div>
+        <div id="featured-products-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="newsletter-shell reveal">
+          <div>
+            <div class="section-tag">Stay in the loop</div>
+            <h2>Get first access to new arrivals and member-only offers.</h2>
+            <p>Join our list for early drops, tailored picks, and exclusive savings.</p>
+          </div>
+          <form id="newsletter-form" class="newsletter-inline-form">
+            <input type="email" class="newsletter-inline-input" placeholder="Enter your email" required />
+            <button class="btn btn-primary" type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__main">
+      <div class="footer__brand">
+        <a href="../index.html" class="navbar__logo" aria-label="ShopNova Home">
+          <div class="navbar__logo-icon" aria-hidden="true">🛍</div>
+          <span class="navbar__logo-text">Shop<span>Nova</span></span>
+        </a>
+        <p class="footer__brand-desc">Premium shopping made effortless with curated products, thoughtful design, and fast delivery.</p>
+      </div>
+      <div class="footer__grid">
+        <div>
+          <h3 class="footer__heading">Shop</h3>
+          <ul class="footer__links">
+            <li><a href="products.html" class="footer__link">Products</a></li>
+            <li><a href="categories.html" class="footer__link">Categories</a></li>
+            <li><a href="wishlist.html" class="footer__link">Wishlist</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer__heading">Support</h3>
+          <ul class="footer__links">
+            <li><a href="support.html" class="footer__link">Support</a></li>
+            <li><a href="returns.html" class="footer__link">Returns</a></li>
+            <li><a href="privacy.html" class="footer__link">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <p class="footer__copyright">© 2026 ShopNova. Crafted for premium browsing.</p>
+        <div class="footer__bottom-links">
+          <a href="terms.html" class="footer__bottom-link">Terms</a>
+          <a href="privacy.html" class="footer__bottom-link">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="scroll-top-btn" class="scroll-top" aria-label="Scroll back to top">↑</button>
+  <div id="toast-container" class="toast-container"></div>
+
+  <div id="quick-view-overlay" class="modal-overlay hidden" aria-hidden="true">
+    <div id="quick-view-content" class="modal modal--wide"></div>
+  </div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/categories.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wishlist — ShopNova</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍</text></svg>"/>
+  <script>(function(){const s=localStorage.getItem('shopnova-theme'),sys=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',s||sys);}())</script>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/animations.css"/>
+  <link rel="stylesheet" href="../css/responsive.css"/>
+</head>
+<body>
+  <header class="page-hero">
+    <div class="container page-hero__inner">
+      <div>
+        <p class="page-hero__eyebrow">Saved Favorites</p>
+        <h1 class="page-hero__title">Your curated wishlist</h1>
+        <p class="page-hero__subtitle">Keep premium picks handy and move them into your bag whenever you are ready.</p>
+      </div>
+      <div class="page-hero__actions">
+        <a class="btn btn-outline" href="../index.html">← Back to Home</a>
+        <a class="btn btn-primary" href="cart.html">View Cart</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section-sm">
+    <section class="page-card page-card--glass">
+      <div class="page-card__header">
+        <div>
+          <p class="page-card__eyebrow">Wishlist</p>
+          <h2 class="page-card__title">Your Saved Products</h2>
+        </div>
+        <span class="pill" id="wishlist-count">0 saved</span>
+      </div>
+      <div id="wishlist-grid" class="wishlist-grid"></div>
+    </section>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/wishlist.js"></script>
+</body>
+</html>

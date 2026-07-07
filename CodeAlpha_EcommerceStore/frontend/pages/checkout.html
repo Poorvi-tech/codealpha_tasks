@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout — ShopNova</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍</text></svg>"/>
+  <script>(function(){const s=localStorage.getItem('shopnova-theme'),sys=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',s||sys);}())</script>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/animations.css"/>
+  <link rel="stylesheet" href="../css/responsive.css"/>
+</head>
+<body>
+  <header class="page-hero">
+    <div class="container page-hero__inner">
+      <div>
+        <p class="page-hero__eyebrow">Secure Checkout</p>
+        <h1 class="page-hero__title">Finish your order in minutes</h1>
+        <p class="page-hero__subtitle">Premium delivery, flexible payment, and instant order confirmation.</p>
+      </div>
+      <div class="page-hero__actions">
+        <a class="btn btn-outline" href="cart.html">← Back to Cart</a>
+        <a class="btn btn-primary" href="../index.html">Continue Shopping</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section-sm">
+    <div class="checkout-grid">
+      <section class="page-card page-card--glass">
+        <div class="page-card__header">
+          <div>
+            <p class="page-card__eyebrow">Shipping & Payment</p>
+            <h2 class="page-card__title">Checkout Details</h2>
+          </div>
+          <span class="pill pill--accent">LocalStorage Ready</span>
+        </div>
+        <form id="checkout-form" class="checkout-form" novalidate>
+          <div id="form-messages" class="form-messages" aria-live="polite"></div>
+          <div class="form-grid">
+            <label class="field">
+              <span>First Name</span>
+              <input type="text" name="firstName" id="firstName" required>
+            </label>
+            <label class="field">
+              <span>Last Name</span>
+              <input type="text" name="lastName" id="lastName" required>
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input type="email" name="email" id="email" required>
+            </label>
+            <label class="field">
+              <span>Phone</span>
+              <input type="tel" name="phone" id="phone" required>
+            </label>
+            <label class="field">
+              <span>Country</span>
+              <select name="country" id="country" required>
+                <option value="">Select country</option>
+                <option value="United States">United States</option>
+                <option value="Canada">Canada</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="India">India</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>State</span>
+              <input type="text" name="state" id="state" required>
+            </label>
+            <label class="field">
+              <span>City</span>
+              <input type="text" name="city" id="city" required>
+            </label>
+            <label class="field">
+              <span>ZIP / Postal Code</span>
+              <input type="text" name="zip" id="zip" required>
+            </label>
+          </div>
+
+          <label class="field field--full">
+            <span>Street Address</span>
+            <textarea name="address" id="address" rows="3" required></textarea>
+          </label>
+
+          <div class="form-grid form-grid--two">
+            <label class="field">
+              <span>Payment Method</span>
+              <select name="payment" id="payment" required>
+                <option value="cod">Cash on Delivery</option>
+                <option value="card">Credit Card</option>
+                <option value="debit">Debit Card</option>
+                <option value="upi">UPI</option>
+                <option value="wallet">Wallet</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Delivery Option</span>
+              <select name="delivery" id="delivery" required>
+                <option value="standard">Standard (3-5 days)</option>
+                <option value="express">Express (1-2 days)</option>
+                <option value="next-day">Next Day</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="coupon-box">
+            <label class="field field--full">
+              <span>Coupon Code</span>
+              <div class="coupon-row">
+                <input type="text" id="coupon" placeholder="Try SAVE10 or PREMIUM">
+                <button type="button" class="btn btn-outline btn-sm" id="apply-coupon">Apply</button>
+              </div>
+            </label>
+            <p id="coupon-message" class="coupon-message" aria-live="polite"></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Place Order</button>
+        </form>
+      </section>
+
+      <aside class="page-card page-card--glass summary-card">
+        <div class="page-card__header">
+          <div>
+            <p class="page-card__eyebrow">Order Summary</p>
+            <h2 class="page-card__title">Your Cart</h2>
+          </div>
+          <span class="pill" id="summary-count">0 items</span>
+        </div>
+        <div id="checkout-items" class="checkout-items"></div>
+        <div class="summary-breakdown">
+          <div class="summary-row"><span>Subtotal</span><strong id="summary-subtotal">$0.00</strong></div>
+          <div class="summary-row"><span>Shipping</span><strong id="summary-shipping">$0.00</strong></div>
+          <div class="summary-row"><span>Tax</span><strong id="summary-tax">$0.00</strong></div>
+          <div class="summary-row"><span>Discount</span><strong id="summary-discount">-$0.00</strong></div>
+          <div class="summary-row summary-row--total"><span>Grand Total</span><strong id="summary-total">$0.00</strong></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/checkout.js"></script>
+</body>
+</html>

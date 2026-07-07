@@ -1,0 +1,30 @@
+{
+  "name": "codealpha-ecommerce-store-backend",
+  "version": "1.0.0",
+  "description": "Production-ready backend foundation for CodeAlpha Ecommerce Store",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.0",
+    "cookie-parser": "^1.4.0",
+    "cors": "^2.8.1",
+    "dotenv": "^16.4.2",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.0.0",
+    "express-validator": "^7.0.1",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.11.0",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.1",
+    "nodemon": "^2.0.22",
+    "winston": "^3.9.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
