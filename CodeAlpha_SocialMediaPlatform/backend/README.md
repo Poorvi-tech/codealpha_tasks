@@ -406,14 +406,26 @@ Authorization: Bearer <YOUR_TOKEN>
 
 ---
 
-## 🔌 Frontend Integration
+## 🌐 Frontend Integration
 
-This backend is designed to integrate seamlessly with the existing `CodeAlpha_SocialMediaPlatform` frontend:
+This backend is integrated with the vanilla JS frontend via the following service files located in `assets/js/`:
+1. `config.js`: Detects environment and automatically switches between localhost and Render URLs.
+2. `api.js`: Fetch wrapper that handles JWT attachment, JSON parsing, error throwing, and 401 token expiry routing. Includes a cold-start ping for Render.
+3. `authService.js`: Registration, Login, Logout, and Profile updates.
+4. `postService.js`: Feed, Posts, Likes, and Comments.
+5. `userService.js`: Follows, Followers, and User Search.
+6. `data.js` (Adapter): Proxies synchronous-style calls into async backend service calls to minimize massive view rewrites while fully utilizing the MongoDB database.
 
-1. Replace mock methods in `assets/js/data.js` with `fetch()` calls to these API endpoints
-2. Store the JWT token in `localStorage` or `sessionStorage` after login
-3. Include `Authorization: Bearer <token>` header in all protected requests
-4. Update image `src` attributes to point to `http://localhost:5000/uploads/filename.jpg`
+## 🚀 Deployment Notes
+
+### Frontend (Vercel)
+1. Hosted at: `https://socialmedia-platform-rose.vercel.app`
+2. Environment detection is automatic. `config.js` checks `window.location.hostname` to route to the production API.
+
+### Backend (Render)
+1. Hosted at: `https://socialmedia-platform-bckm.onrender.com`
+2. **Cold Starts:** Since this runs on Render's free tier, the backend spins down after inactivity. The frontend (`api.js`) sends a `ping()` on load. If it takes longer than 2 seconds, it shows a Toast notification letting the user know the server is waking up (which can take ~50s).
+3. **CORS:** The backend is explicitly configured to accept requests from both `localhost` and the `vercel.app` domain.
 
 ---
 

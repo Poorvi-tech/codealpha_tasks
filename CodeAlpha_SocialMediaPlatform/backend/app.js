@@ -17,7 +17,15 @@ const app = express();
 // ======================== MIDDLEWARE ========================
 
 // Enable CORS for all origins (configurable for production)
-app.use(cors());
+app.use(cors({
+  origin: [
+    'http://localhost:5500', 
+    'http://127.0.0.1:5500',
+    'http://localhost:3000',
+    'https://socialmedia-platform-rose.vercel.app'
+  ],
+  credentials: true
+}));
 
 // Parse JSON request bodies
 app.use(express.json());

@@ -56,7 +56,7 @@ function toggleThemeGlobally() {
   // Persist in mock db state
   const user = window.DB.getCurrentUser();
   user.theme = theme;
-  window.DB.updateProfile(user.name, user.bio, user.website);
+  await window.DB.updateProfile(user.name, user.bio, user.website);
   
   // Update toggle controls if active in current view
   const inlineToggle = document.getElementById("settings-theme-toggle");
@@ -113,7 +113,7 @@ function registerDelegatedEventListeners() {
       e.preventDefault();
       const card = likeBtn.closest("[data-post-id]");
       const postId = card.getAttribute("data-post-id");
-      const post = window.DB.toggleLike(postId);
+      const post = await window.DB.toggleLike(postId);
       
       if (post) {
         likeBtn.classList.toggle("liked", post.liked);
@@ -178,7 +178,7 @@ function registerDelegatedEventListeners() {
       const input = card.querySelector(".quick-comment-input");
       const commentText = input.value;
       
-      const newComment = window.DB.addComment(postId, commentText);
+      const newComment = await window.DB.addComment(postId, commentText);
       if (newComment) {
         input.value = "";
         quickCommentBtn.classList.add("disabled");
@@ -203,7 +203,7 @@ function registerDelegatedEventListeners() {
     if (followToggle) {
       e.preventDefault();
       const username = followToggle.getAttribute("data-user");
-      const updatedUser = window.DB.toggleFollow(username);
+      const updatedUser = await window.DB.toggleFollow(username);
       
       if (updatedUser) {
         const text = updatedUser.following ? "Following" : "Follow";
@@ -279,7 +279,7 @@ function registerDelegatedEventListeners() {
       const input = document.querySelector(".detail-comment-input");
       const text = input.value;
       
-      const newComment = window.DB.addComment(postId, text);
+      const newComment = await window.DB.addComment(postId, text);
       if (newComment) {
         input.value = "";
         postDetailCommentBtn.classList.add("disabled");
@@ -426,7 +426,7 @@ function registerPageSpecificInitListeners() {
       const u = document.getElementById("login-username").value;
       const p = document.getElementById("login-password").value;
       
-      const success = window.DB.login(u, p);
+      const success = await window.DB.login(u, p);
       if (success) {
         // Sync active user credentials
         updateSidebarUserBadge();
@@ -451,9 +451,9 @@ function registerPageSpecificInitListeners() {
       const p = document.getElementById("reg-password").value;
       
       // Update mock profile info
-      window.DB.updateProfile(n, `Frontend Designer & Explorer. Joined as @${u}! ✨`, `https://codealpha.dev/${u}`);
+      await window.DB.updateProfile(n, `Frontend Designer & Explorer. Joined as @${u}! ✨`, `https://codealpha.dev/${u}`);
       
-      const success = window.DB.login(u, p);
+      const success = await window.DB.login(u, p);
       if (success) {
         updateSidebarUserBadge();
         window.location.hash = "#home";
@@ -502,7 +502,7 @@ function registerPageSpecificInitListeners() {
     const logoutBtn = document.getElementById("btn-logout-trigger");
     if (logoutBtn) {
       logoutBtn.addEventListener("click", () => {
-        window.DB.logout();
+        await window.DB.logout();
         window.location.hash = "#login";
         showToast("Logged out successfully");
       });
@@ -550,7 +550,7 @@ function registerPageSpecificInitListeners() {
       const bio = bioTextarea.value;
       const web = document.getElementById("edit-website").value;
 
-      window.DB.updateProfile(name, bio, web, uploadedAvatarBase64);
+      await window.DB.updateProfile(name, bio, web, uploadedAvatarBase64);
       updateSidebarUserBadge();
       window.location.hash = "#profile";
       showToast("Profile settings updated!");

@@ -140,8 +140,8 @@ function formatHashtags(text) {
 const Views = {
   
   // 1. Home Feed View
-  "#home"() {
-    const state = window.DB.state();
+  "#home": async function() {
+    const state = await window.DB.state();
     
     // Stories Section (Strictly 10 Stories)
     const mockStories = [
@@ -275,7 +275,7 @@ const Views = {
   },
 
   // 2. Login View
-  "#login"() {
+  "#login": async function() {
     return `
       <div class="auth-page-container">
         <div class="auth-gradient-bg"></div>
@@ -338,7 +338,7 @@ const Views = {
   },
 
   // 3. Register View
-  "#register"() {
+  "#register": async function() {
     return `
       <div class="auth-page-container">
         <div class="auth-gradient-bg"></div>
@@ -393,8 +393,8 @@ const Views = {
   },
 
   // 4. Profile View (Including Professional Cover Image Header)
-  "#profile"(params) {
-    const state = window.DB.state();
+  "#profile": async function(params) {
+    const state = await window.DB.state();
     const isCurrentUser = !params.username || params.username === state.currentUser.username;
     
     let userObj = state.currentUser;
@@ -574,8 +574,8 @@ const Views = {
   },
 
   // 5. Edit Profile View
-  "#edit-profile"() {
-    const user = window.DB.getCurrentUser();
+  "#edit-profile": async function() {
+    const user = await window.DB.getCurrentUser();
     return `
       <div class="edit-profile-container card-blur">
         <h2 class="section-title font-semibold">Edit Profile</h2>
@@ -626,7 +626,7 @@ const Views = {
 
   // 6. Single Post View
   "#post/:id"(params) {
-    const post = window.DB.getPost(params.id);
+    const post = await window.DB.getPost(params.id);
     if (!post) {
       return this["#404"]();
     }
@@ -760,11 +760,11 @@ const Views = {
     return this["#messages"](params);
   },
 
-  "#messages"(params) {
-    const state = window.DB.state();
+  "#messages": async function(params) {
+    const state = await window.DB.state();
     const chats = state.chats;
     const activeUserId = params.userId || (chats[0] ? chats[0].id : null);
-    const activeChat = activeUserId ? window.DB.getChat(activeUserId) : null;
+    const activeChat = activeUserId ? await window.DB.getChat(activeUserId) : null;
 
     const conversationsHTML = chats.map(c => {
       const lastMsgObj = c.messages[c.messages.length - 1];
@@ -903,8 +903,8 @@ const Views = {
   },
 
   // 8. Explore View (With dynamic category filtering & Pinterest-style Masonry layout)
-  "#explore"(params) {
-    const state = window.DB.state();
+  "#explore": async function(params) {
+    const state = await window.DB.state();
     
     // Check dynamic route parameter category
     const activeCategory = params.category || "";
@@ -1005,8 +1005,8 @@ const Views = {
   },
 
   // 9. Settings View (With language selector dropdown and switches)
-  "#settings"() {
-    const user = window.DB.getCurrentUser();
+  "#settings": async function() {
+    const user = await window.DB.getCurrentUser();
     const isDark = document.body.classList.contains("light-theme") ? false : true;
 
     return `
@@ -1091,7 +1091,7 @@ const Views = {
   },
 
   // 10. 404 View
-  "#404"() {
+  "#404": async function() {
     return `
       <div class="notfound-container card-blur">
         <div class="notfound-icon">

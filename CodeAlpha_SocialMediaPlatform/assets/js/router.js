@@ -16,7 +16,7 @@ const Router = {
     window.addEventListener("load", () => this.handleRouting());
   },
 
-  handleRouting() {
+  async handleRouting() {
     let hash = window.location.hash || "#home";
     
     // Clean trailing slashes or queries if any
@@ -24,7 +24,7 @@ const Router = {
       hash = hash.split("?")[0];
     }
 
-    const isLoggedIn = window.DB.isLoggedIn();
+    const isLoggedIn = window.authService.isLoggedIn();
 
     // Route Protection / Auth Lock Check
     if (!isLoggedIn && hash !== "#login" && hash !== "#register") {
